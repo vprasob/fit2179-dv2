@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "The toll already taken", "subtitle": "Species declared Extinct under the EPBC Act, by type"},
+  "width": 560, "height": 260,
+  "data": {"url": "data/taxon_status.csv"},
+  "transform": [{"filter": "datum.listing_status == 'Extinct'"}],
+  "mark": {"type": "bar", "color": "#2c3e50"},
+  "encoding": {
+    "y": {"field": "taxon_group", "type": "nominal", "sort": "-x", "title": null},
+    "x": {"field": "count", "type": "quantitative", "title": "Species declared extinct"},
+    "tooltip": [{"field": "taxon_group", "title": "Type"}, {"field": "count", "title": "Extinct species"}]
+  }
+}

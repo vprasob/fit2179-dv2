@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australia's Threatened Wildlife</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Australia's Silent Emergency</h1>
+    <p class="subtitle">Mapping the state of more than 2,200 threatened species across the continent</p>
+    <p class="byline">Vade Prasob &middot; May 2026 &middot; FIT2179 Data Visualisation</p>
+  </header>
+
+  <main>
+    <section id="scale">
+      <h2>The scale of the crisis</h2>
+      <p class="lead">Australia carries one of the heaviest extinction burdens on Earth. Behind the numbers below are mammals, native fish, frogs and hundreds of plants found nowhere else.</p>
+      <div class="stat-cards" id="stat-cards"></div>
+      <div class="grid-2">
+        <div class="chart" id="chart-donut"></div>
+        <div class="chart" id="chart-bar"></div>
+      </div>
+      <p class="chart-note">Plants make up the overwhelming majority of listings, but the picture differs sharply by group.</p>
+    </section>
+
+    <section id="where">
+      <h2>Where are they?</h2>
+      <p class="lead">Threatened species are not spread evenly. The eastern seaboard and Western Australia carry far more listings than the rest of the country.</p>
+      <div class="chart" id="chart-map"></div>
+      <p class="chart-note">Hover any state to see its full breakdown by listing status.</p>
+      <div class="chart" id="chart-heatmap"></div>
+      <p class="chart-note">Reading across a row shows where each group is most concentrated; reading down a column shows a state's overall load.</p>
+      <div class="chart" id="chart-ce-state"></div>
+    </section>
+
+    <section id="hardest">
+      <h2>The hardest hit</h2>
+      <p class="lead">Some groups are not just numerous on the list, they are disproportionately close to the edge, or already gone.</p>
+      <div class="chart" id="chart-extinct"></div>
+      <p class="chart-note">Mammals account for a strikingly large share of confirmed extinctions relative to how many species they contribute.</p>
+      <div class="chart" id="chart-normalized"></div>
+      <p class="chart-note">When each group is shown as a proportion, the share already extinct or critically endangered stands out for mammals and frogs.</p>
+    </section>
+
+    <section id="global">
+      <h2>How does Australia compare to the world?</h2>
+      <p class="lead">Each Australian listing can be checked against the global IUCN Red List. Where the two agree, the cell sits on the diagonal; off-diagonal cells show where assessments differ.</p>
+      <div class="chart" id="chart-epbc-iucn"></div>
+      <p class="chart-note">Many species rated only "Vulne
+        
+        rable" globally are listed more severely in Australia, reflecting threats specific to the continent.</p>
+    </section>
+
+    <section id="time">
+      <h2>The race against time</h2>
+      <p class="lead">The threatened list has grown steadily for two decades. Click a status in the legend to isolate it.</p>
+      <div class="chart" id="chart-area"></div>
+      <div class="chart" id="chart-yearbar"></div>
+      <p class="chart-note">Listings continue to accumulate year on year, with no sign of the trend slowing.</p>
+    </section>
+  </main>
+
+  <footer>
+    <h3>Sources &amp; acknowledgements</h3>
+    <p>Species data: EPBC Act Threatened Species List, Department of Climate Change, Energy, the Environment and Water, accessed May 2026. <a href="https://www.environment.gov.au/sprat">environment.gov.au/sprat</a></p>
+    <p>Global assessments: IUCN Red List (as recorded in the EPBC dataset).</p>
+    <p>State boundaries: Rowan Hogan, <a href="https://github.com/rowanhogan/australian-states">github.com/rowanhogan/australian-states</a></p>
+    <p>AI tools: Claude (Anthropic) used for code assistance and grammar checking.</p>
+    <p>Visualisation by Vade Prasob, May 2026.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "A list that keeps growing", "subtitle": "Cumulative threatened species listings under the EPBC Act"},
+  "width": 680, "height": 320,
+  "data": {"url": "data/listings_by_year.csv"},
+  "params": [{"name": "hl", "select": {"type": "point", "fields": ["listing_status"]}, "bind": "legend"}],
+  "mark": {"type": "area", "interpolate": "monotone"},
+  "encoding": {
+    "x": {"field": "year", "type": "temporal", "title": null, "axis": {"format": "%Y"}},
+    "y": {"field": "cumulative_count", "type": "quantitative", "title": "Cumulative species listed", "stack": true},
+    "color": {"field": "listing_status", "type": "nominal", "title": "Listing status",
+      "scale": {"domain": ["Critically Endangered","Endangered","Vulnerable","Extinct"], "range": ["#b3261e","#e07b1a","#d4ac0d","#2c3e50"]},
+      "legend": {"orient": "bottom"}},
+    "opacity": {"condition": {"param": "hl", "value": 0.95}, "value": 0.2},
+    "tooltip": [
+      {"field": "year", "type": "temporal", "title": "Year", "format": "%Y"},
+      {"field": "listing_status", "title": "Status"},
+      {"field": "cumulative_count", "title": "Cumulative total"}
+    ]
+  }
+}

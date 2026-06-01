@@ -1,0 +1,16 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Australia's listings vs the global assessment", "subtitle": "EPBC Act status compared with IUCN Red List status"},
+  "width": 420, "height": 300,
+  "data": {"url": "data/epbc_iucn.csv"},
+  "mark": "rect",
+  "encoding": {
+    "x": {"field": "iucn_status", "type": "nominal", "title": "IUCN Red List",
+      "sort": ["Least Concern","Near Threatened","Data Deficient","Vulnerable","Endangered","Critically Endangered","Extinct"],
+      "axis": {"labelAngle": -35}},
+    "y": {"field": "epbc_status", "type": "nominal", "title": "EPBC Act",
+      "sort": ["Vulnerable","Endangered","Critically Endangered","Extinct"]},
+    "color": {"field": "count", "type": "quantitative", "title": "Species", "scale": {"scheme": "reds"}},
+    "tooltip": [{"field": "epbc_status", "title": "EPBC"}, {"field": "iucn_status", "title": "IUCN"}, {"field": "count", "title": "Species"}]
+  }
+}

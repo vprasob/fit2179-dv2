@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Which groups face the most urgent threat?", "subtitle": "Listing status as a share within each type"},
+  "width": 600, "height": 300,
+  "data": {"url": "data/taxon_status.csv"},
+  "mark": "bar",
+  "encoding": {
+    "y": {"field": "taxon_group", "type": "nominal", "title": null},
+    "x": {"aggregate": "sum", "field": "count", "type": "quantitative", "title": "Share of species", "stack": "normalize", "axis": {"format": "%"}},
+    "color": {"field": "listing_status", "type": "nominal", "title": "Listing status",
+      "scale": {"domain": ["Critically Endangered","Endangered","Vulnerable","Extinct"], "range": ["#b3261e","#e07b1a","#d4ac0d","#2c3e50"]},
+      "legend": {"orient": "bottom"}},
+    "tooltip": [{"field": "taxon_group", "title": "Type"}, {"field": "listing_status", "title": "Status"}, {"field": "count", "title": "Species"}]
+  }
+}

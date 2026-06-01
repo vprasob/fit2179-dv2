@@ -1,0 +1,12 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "New listings each year", "subtitle": "Species added to the EPBC threatened list per year"},
+  "width": 680, "height": 260,
+  "data": {"url": "data/year_counts.csv"},
+  "mark": {"type": "bar", "color": "#b3261e"},
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": null, "axis": {"labelAngle": 0, "values": [2000,2005,2010,2015,2020,2025]}},
+    "y": {"field": "count", "type": "quantitative", "title": "Species newly listed"},
+    "tooltip": [{"field": "year", "title": "Year"}, {"field": "count", "title": "New listings"}]
+  }
+}

@@ -1,0 +1,32 @@
+taxon_group,listing_status,count
+Birds,Critically Endangered,18
+Birds,Endangered,69
+Birds,Extinct,22
+Birds,Vulnerable,77
+Fish,Critically Endangered,28
+Fish,Endangered,31
+Fish,Vulnerable,22
+Frogs,Critically Endangered,18
+Frogs,Endangered,15
+Frogs,Extinct,4
+Frogs,Vulnerable,16
+Invertebrates,Critically Endangered,45
+Invertebrates,Endangered,48
+Invertebrates,Extinct,1
+Invertebrates,Vulnerable,13
+Mammals,Critically Endangered,9
+Mammals,Endangered,47
+Mammals,Extinct,39
+Mammals,Vulnerable,57
+Other,Critically Endangered,3
+Other,Endangered,2
+Other,Extinct,1
+Other,Vulnerable,3
+Plants,Critically Endangered,305
+Plants,Endangered,608
+Plants,Extinct,34
+Plants,Vulnerable,563
+Reptiles,Critically Endangered,27
+Reptiles,Endangered,40
+Reptiles,Extinct,1
+Reptiles,Vulnerable,34

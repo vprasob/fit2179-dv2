@@ -1,0 +1,40 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Which animals and plants are most at risk?",
+    "subtitle": "Threatened species grouped by type and listing status"
+  },
+  "width": 680,
+  "height": 320,
+  "data": { "url": "data/taxon_status.csv" },
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "taxon_group",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "aggregate": "sum",
+      "field": "count",
+      "type": "quantitative",
+      "title": "Number of species"
+    },
+    "color": {
+      "field": "listing_status",
+      "type": "nominal",
+      "title": "Listing status",
+      "scale": {
+        "domain": ["Critically Endangered", "Endangered", "Vulnerable", "Extinct"],
+        "range": ["#b3261e", "#e07b1a", "#d4ac0d", "#2c3e50"]
+      },
+      "legend": { "orient": "bottom" }
+    },
+    "tooltip": [
+      { "field": "taxon_group", "type": "nominal", "title": "Type" },
+      { "field": "listing_status", "type": "nominal", "title": "Status" },
+      { "field": "count", "type": "quantitative", "title": "Species" }
+    ]
+  }
+}

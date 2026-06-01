@@ -1,0 +1,58 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Threatened species by state",
+    "subtitle": "Species listed as Vulnerable, Endangered, Critically Endangered or Extinct under the EPBC Act"
+  },
+  "width": 720,
+  "height": 540,
+  "projection": {
+    "type": "conicEqualArea",
+    "rotate": [-132, 0, 0],
+    "center": [0, -27],
+    "parallels": [-18, -36]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/aus_states_fixed.json",
+        "format": { "type": "json", "property": "features" }
+      },
+      "mark": { "type": "geoshape", "fill": "#e8e6e1", "stroke": "white", "strokeWidth": 0.7 }
+    },
+    {
+      "data": { "url": "data/state_counts.csv" },
+      "transform": [
+        {
+          "lookup": "state",
+          "from": {
+            "data": {
+              "url": "data/aus_states_fixed.json",
+              "format": { "type": "json", "property": "features" }
+            },
+            "key": "properties.STATE_NAME"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": { "type": "geoshape", "stroke": "white", "strokeWidth": 0.7 },
+      "encoding": {
+        "shape": { "field": "geo", "type": "geojson" },
+        "color": {
+          "field": "total",
+          "type": "quantitative",
+          "title": "Threatened species",
+          "scale": { "scheme": "reds", "domain": [0, 800] }
+        },
+        "tooltip": [
+          { "field": "state", "type": "nominal", "title": "State" },
+          { "field": "total", "type": "quantitative", "title": "Total threatened" },
+          { "field": "critically_endangered", "type": "quantitative", "title": "Critically endangered" },
+          { "field": "endangered", "type": "quantitative", "title": "Endangered" },
+          { "field": "vulnerable", "type": "quantitative", "title": "Vulnerable" },
+          { "field": "extinct", "type": "quantitative", "title": "Extinct" }
+        ]
+      }
+    }
+  ]
+}

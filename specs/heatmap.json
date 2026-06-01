@@ -1,0 +1,18 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Hotspots: where each group is most threatened", "subtitle": "Number of threatened species by state and type"},
+  "width": 560, "height": 300,
+  "data": {"url": "data/threatened_species.csv"},
+  "transform": [{"filter": "datum.state != 'Unknown'"}],
+  "mark": "rect",
+  "encoding": {
+    "x": {"field": "state", "type": "nominal", "axis": {"labelAngle": -35, "title": null}},
+    "y": {"field": "taxon_group", "type": "nominal", "title": null},
+    "color": {"aggregate": "count", "type": "quantitative", "title": "Species", "scale": {"scheme": "orangered"}},
+    "tooltip": [
+      {"field": "state", "title": "State"},
+      {"field": "taxon_group", "title": "Type"},
+      {"aggregate": "count", "title": "Species"}
+    ]
+  }
+}

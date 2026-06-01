@@ -1,0 +1,12 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Where the most urgent cases are", "subtitle": "Critically endangered species by state"},
+  "width": 560, "height": 260,
+  "data": {"url": "data/state_counts.csv"},
+  "mark": {"type": "bar", "color": "#b3261e"},
+  "encoding": {
+    "y": {"field": "state", "type": "nominal", "sort": "-x", "title": null},
+    "x": {"field": "critically_endangered", "type": "quantitative", "title": "Critically endangered species"},
+    "tooltip": [{"field": "state", "title": "State"}, {"field": "critically_endangered", "title": "Critically endangered"}, {"field": "total", "title": "Total threatened"}]
+  }
+}

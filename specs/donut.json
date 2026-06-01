@@ -1,0 +1,15 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "How severe are the listings?", "subtitle": "Share of threatened species by status"},
+  "width": 340, "height": 300,
+  "data": {"url": "data/taxon_status.csv"},
+  "transform": [{"aggregate": [{"op": "sum", "field": "count", "as": "total"}], "groupby": ["listing_status"]}],
+  "mark": {"type": "arc", "innerRadius": 70, "padAngle": 0.02},
+  "encoding": {
+    "theta": {"field": "total", "type": "quantitative", "stack": true},
+    "color": {"field": "listing_status", "type": "nominal", "title": "Listing status",
+      "scale": {"domain": ["Critically Endangered","Endangered","Vulnerable","Extinct"], "range": ["#b3261e","#e07b1a","#d4ac0d","#2c3e50"]},
+      "legend": {"orient": "bottom"}},
+    "tooltip": [{"field": "listing_status", "title": "Status"}, {"field": "total", "title": "Species"}]
+  }
+}

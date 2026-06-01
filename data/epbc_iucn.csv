@@ -1,0 +1,22 @@
+epbc_status,iucn_status,count
+Critically Endangered,Critically Endangered,124
+Critically Endangered,Data Deficient,6
+Critically Endangered,Endangered,15
+Critically Endangered,Extinct,2
+Critically Endangered,Least Concern,4
+Critically Endangered,Near Threatened,2
+Critically Endangered,Vulnerable,7
+Endangered,Critically Endangered,43
+Endangered,Data Deficient,7
+Endangered,Endangered,142
+Endangered,Least Concern,18
+Endangered,Near Threatened,15
+Endangered,Vulnerable,46
+Extinct,Extinct,52
+Extinct,Vulnerable,2
+Vulnerable,Critically Endangered,15
+Vulnerable,Data Deficient,10
+Vulnerable,Endangered,47
+Vulnerable,Least Concern,48
+Vulnerable,Near Threatened,35
+Vulnerable,Vulnerable,85
